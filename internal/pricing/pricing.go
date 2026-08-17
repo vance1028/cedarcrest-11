@@ -44,7 +44,7 @@ func (e *Engine) Price(gold model.GoldPrice, o model.Ornament) model.PriceSugges
 		Category:         o.Category,
 		Weight:           o.Weight,
 		CurrentListPrice: o.CurrentListPrice,
-		SuggestedPrice:   round2(bd.PretaxPrice),
+		SuggestedPrice:   round2(bd.PretaxPrice * (1 + e.Rules.TaxRate)),
 		GrossProfitOld:   round2(old),
 		GrossProfitNew:   round2(now),
 		GrossProfitDelta: round2(now - old),
